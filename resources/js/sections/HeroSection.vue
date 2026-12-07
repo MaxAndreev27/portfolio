@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { GradientText } from '@/components/ui/gradient-text';
 import { useTrans } from '@/composables/useTrans';
 import { HeroSettings } from '@/types';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 const props = defineProps<{
     heroSettings: HeroSettings;
@@ -24,22 +24,32 @@ const gridConfigClasses = computed(() => {
         : 'grid-cols-1 justify-items-center';
 });
 
-const isBackgroundAnimated = ref(false);
+const heroElement = ref<HTMLElement | null>(null);
+const isHeroVisible = ref(false);
+const isPageVisible = ref(true);
+let observer: IntersectionObserver | null = null;
 
-// Start the decorative background drift only after the page has loaded,
-// so it doesn't repaint the hero while the LCP element is being rendered.
+const updatePageVisibility = () => {
+    isPageVisible.value = !document.hidden;
+};
+
 onMounted(() => {
-    const start = () => {
-        isBackgroundAnimated.value = true;
-    };
+    updatePageVisibility();
+    document.addEventListener('visibilitychange', updatePageVisibility);
 
-    if (document.readyState === 'complete') {
-        setTimeout(start, 500);
-    } else {
-        window.addEventListener('load', () => setTimeout(start, 500), {
-            once: true,
+    if ('IntersectionObserver' in window && heroElement.value) {
+        observer = new IntersectionObserver(([entry]) => {
+            isHeroVisible.value = entry.isIntersecting;
         });
+        observer.observe(heroElement.value);
+    } else {
+        isHeroVisible.value = true;
     }
+});
+
+onUnmounted(() => {
+    observer?.disconnect();
+    document.removeEventListener('visibilitychange', updatePageVisibility);
 });
 
 const goToAbout = () => {
@@ -59,16 +69,82 @@ const goToContact = () => {
 
 <template>
     <section
+        ref="heroElement"
         id="main-hero"
         :class="[
-            'main-hero w-full px-5',
-            { 'main-hero--animated': isBackgroundAnimated },
+            'main-hero w-full overflow-hidden bg-[#f3f5fc] px-5 dark:bg-[#101521]',
+            { 'main-hero--active': isHeroVisible && isPageVisible },
         ]"
     >
         <div
             aria-hidden="true"
-            class="pointer-events-none absolute inset-0 hidden bg-[#060a18]/80 dark:block"
-        ></div>
+            class="pixel-sky pointer-events-none absolute inset-0 text-indigo-700 dark:text-indigo-300"
+        >
+            <svg
+                v-for="side in ['left', 'right']"
+                :key="side"
+                :class="['pixel-constellation', `pixel-constellation--${side}`]"
+                viewBox="0 0 280 500"
+                fill="none"
+            >
+                <g class="pixel-lines" stroke="currentColor">
+                    <path d="M48 116V150H115V185" />
+                    <path d="M115 225V270H215V300" />
+                    <path d="M48 150H24V213H54" />
+                    <path d="M115 270V356H145V405H200" />
+                    <path d="M145 356V430H98" />
+                </g>
+                <g
+                    class="pixel-devices"
+                    stroke="currentColor"
+                    shape-rendering="crispEdges"
+                >
+                    <path
+                        d="M26 84H70V108H26z M44 108V116 M52 108V116 M38 116H58"
+                    />
+                    <path d="M32 90H64V102H32z" />
+                    <path d="M94 185H136V225H94z M94 198H136 M94 211H136" />
+                    <path
+                        d="M101 191H105 M101 204H105 M101 217H105 M111 191H129 M111 204H129 M111 217H129"
+                    />
+                    <path
+                        d="M194 306H198V302H204V300H226V302H232V306H236V338H232V342H226V344H204V342H198V338H194z"
+                    />
+                    <path
+                        d="M194 310H198V314H232V310H236 M194 322H198V326H232V322H236 M194 334H198V338H232V334H236"
+                    />
+                </g>
+                <g fill="currentColor" shape-rendering="crispEdges">
+                    <path
+                        d="M20 209h8v8h-8z M50 209h8v8h-8z M141 401h8v8h-8z M196 401h8v8h-8z M94 426h8v8h-8z"
+                    />
+                    <g class="pixel-spark pixel-spark--one">
+                        <path
+                            d="M44 146h8v8h-8z M48 138h4v4h-4z M36 150h4v4h-4z"
+                        />
+                    </g>
+                    <g class="pixel-spark pixel-spark--two">
+                        <path
+                            d="M111 266h8v8h-8z M119 258h4v4h-4z M103 270h4v4h-4z"
+                        />
+                    </g>
+                    <g class="pixel-spark pixel-spark--three">
+                        <path
+                            d="M141 352h8v8h-8z M133 344h4v4h-4z M153 348h4v4h-4z M145 364h4v4h-4z"
+                        />
+                    </g>
+                    <g class="pixel-data pixel-data--first">
+                        <path
+                            fill-rule="evenodd"
+                            d="M-4 -6h8v12h-8z M-2 -4v8h4v-8z"
+                        />
+                    </g>
+                    <g class="pixel-data pixel-data--second">
+                        <path d="M-1 -6h3v10h2v2h-7v-2h2z" />
+                    </g>
+                </g>
+            </svg>
+        </div>
         <div
             class="relative z-10 container mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center"
         >
@@ -130,39 +206,177 @@ const goToContact = () => {
 
 <style scoped>
 .main-hero {
-    background-image: url('@/assets/images/heroBg768.webp');
-    background-size: cover;
-    background-position: center 25%;
-    background-color: #e0edfe;
     font-family: 'Onest', sans-serif;
     position: relative;
 }
 
-.main-hero--animated {
-    animation: animate-bg 30s ease infinite;
+.pixel-sky {
+    background-image:
+        linear-gradient(
+            color-mix(in srgb, currentColor 6%, transparent) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            color-mix(in srgb, currentColor 6%, transparent) 1px,
+            transparent 1px
+        );
+    background-size: 32px 32px;
 }
 
-@media (min-width: 769px) {
-    .main-hero {
-        background-image: url('@/assets/images/heroBg1920.webp');
-    }
+.pixel-constellation {
+    position: absolute;
+    top: 50%;
+    width: clamp(150px, 30vw, 360px);
+    height: auto;
+    opacity: 0.45;
+    transform: translateY(-50%);
 }
 
-@media (min-width: 1921px) {
-    .main-hero {
-        background-image: url('@/assets/images/heroBg2560.webp');
-    }
+.pixel-constellation--left {
+    left: max(0px, calc((100% - 1440px) / 2));
 }
 
-@keyframes animate-bg {
-    0% {
-        background-position: center 25%;
+.pixel-constellation--right {
+    right: max(0px, calc((100% - 1440px) / 2));
+    transform: translateY(-50%) scaleX(-1);
+}
+
+.pixel-lines {
+    opacity: 0.6;
+    stroke-width: 1.5;
+}
+
+.pixel-devices {
+    stroke-width: 2.5;
+}
+
+.pixel-data {
+    opacity: 0;
+    animation-duration: 7s;
+    animation-timing-function: steps(16, end);
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+}
+
+.pixel-data--first {
+    animation-name: pixel-data-first;
+}
+
+.pixel-data--second {
+    animation-name: pixel-data-second;
+    animation-delay: -3.5s;
+}
+
+.pixel-constellation--right .pixel-data {
+    animation-delay: -2s;
+}
+
+.pixel-constellation--right .pixel-data--second {
+    animation-delay: -5.5s;
+}
+
+.pixel-spark {
+    opacity: 0.55;
+    animation: pixel-glow 5s steps(2, end) infinite paused;
+}
+
+.pixel-spark--two {
+    animation-delay: -1.5s;
+}
+
+.pixel-spark--three {
+    animation-delay: -3s;
+}
+
+.pixel-constellation--right .pixel-spark--one {
+    animation-delay: -2s;
+}
+
+.pixel-constellation--right .pixel-spark--two {
+    animation-delay: -3.5s;
+}
+
+.pixel-constellation--right .pixel-spark--three {
+    animation-delay: -4.5s;
+}
+
+.main-hero--active .pixel-spark,
+.main-hero--active .pixel-data {
+    animation-play-state: running;
+}
+
+.main-hero:not(.main-hero--active) :deep(.gradient_text) {
+    animation-play-state: paused;
+}
+
+@keyframes pixel-glow {
+    0%,
+    100% {
+        opacity: 0.4;
     }
     50% {
-        background-position: center 50%;
+        opacity: 1;
+    }
+}
+
+@keyframes pixel-data-first {
+    0% {
+        opacity: 0;
+        transform: translate(48px, 116px);
+    }
+    5% {
+        opacity: 1;
+    }
+    25% {
+        transform: translate(48px, 150px);
+    }
+    70% {
+        transform: translate(115px, 150px);
+    }
+    95% {
+        opacity: 1;
     }
     100% {
-        background-position: center 25%;
+        opacity: 0;
+        transform: translate(115px, 185px);
+    }
+}
+
+@keyframes pixel-data-second {
+    0% {
+        opacity: 0;
+        transform: translate(115px, 225px);
+    }
+    5% {
+        opacity: 1;
+    }
+    25% {
+        transform: translate(115px, 270px);
+    }
+    80% {
+        transform: translate(215px, 270px);
+    }
+    95% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(215px, 300px);
+    }
+}
+
+@media (max-width: 639px) {
+    .pixel-constellation {
+        width: clamp(60px, (100% - 200px) * 0.56, 150px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pixel-spark,
+    .pixel-data,
+    .main-hero :deep(.gradient_text) {
+        animation: none;
     }
 }
 </style>
