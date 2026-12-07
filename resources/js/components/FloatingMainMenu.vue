@@ -97,9 +97,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <header class="fixed top-5 z-50 mx-auto w-full max-w-360 px-5">
+    <header
+        class="fixed top-5 z-50 mx-auto w-full max-w-360 px-5 max-[319px]:px-2"
+    >
         <nav
-            class="grid grid-cols-[max-content_1fr_max-content] items-center gap-4 rounded-full bg-(--navbar) px-5 shadow ring-1 ring-black/5 backdrop-blur-lg backdrop-contrast-105 backdrop-saturate-150 dark:ring-white/10"
+            class="grid grid-cols-[max-content_1fr] items-center gap-1 rounded-full bg-(--navbar) px-3 shadow ring-1 ring-black/5 backdrop-blur-lg backdrop-contrast-105 backdrop-saturate-150 max-[319px]:px-2 sm:gap-4 sm:px-5 md:grid-cols-[max-content_1fr_max-content] dark:ring-white/10"
         >
             <a href="/" class="logo hidden justify-self-start lg:flex">
                 <img
@@ -194,8 +196,12 @@ onUnmounted(() => {
             </ul>
 
             <div class="inline-flex justify-self-end">
-                <LocaleSwitcher />
-                <AppearanceTabs class="isolate justify-self-end" />
+                <LocaleSwitcher class="max-[319px]:mx-0" />
+                <AppearanceTabs
+                    :show-system="false"
+                    compact
+                    class="isolate justify-self-end"
+                />
             </div>
         </nav>
     </header>
