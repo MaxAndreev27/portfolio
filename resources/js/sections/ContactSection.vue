@@ -97,7 +97,7 @@ const handleKeyPress = () => {
                                             >
                                         </Label>
                                         <Input
-                                            class="h-12 rounded-lg text-base"
+                                            class="h-12 rounded-lg text-base dark:border-neutral-400 dark:focus-visible:border-ring dark:aria-invalid:border-destructive"
                                             id="name"
                                             type="text"
                                             name="name"
@@ -121,7 +121,7 @@ const handleKeyPress = () => {
                                             ></Label
                                         >
                                         <Input
-                                            class="h-12 rounded-lg text-base"
+                                            class="h-12 rounded-lg text-base dark:border-neutral-400 dark:focus-visible:border-ring dark:aria-invalid:border-destructive"
                                             id="email"
                                             type="email"
                                             name="email"
@@ -145,7 +145,7 @@ const handleKeyPress = () => {
                                             ></Label
                                         >
                                         <Textarea
-                                            class="h-30 rounded-lg text-base"
+                                            class="h-30 rounded-lg text-base dark:border-neutral-400 dark:focus-visible:border-ring dark:aria-invalid:border-destructive"
                                             id="message"
                                             name="message"
                                             required

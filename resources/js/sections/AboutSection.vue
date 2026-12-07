@@ -15,8 +15,9 @@ defineProps<{
             <h2
                 v-if="aboutSettings.about_title"
                 class="text-center text-4xl font-bold md:text-5xl"
-                >{{ aboutSettings.about_title }}</h2
             >
+                {{ aboutSettings.about_title }}
+            </h2>
 
             <TimelineList
                 v-if="

@@ -70,14 +70,18 @@ const goToContact = () => {
             class="pointer-events-none absolute inset-0 hidden bg-[#060a18]/80 dark:block"
         ></div>
         <div
-            class="relative container z-10 mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center"
+            class="relative z-10 container mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center"
         >
-            <GradientText
+            <div
                 v-if="heroSettings.hero_title"
-                as="h1"
-                class="mb-2 text-center text-5xl font-bold sm:text-6xl md:text-8xl"
-                >{{ heroSettings.hero_title }}</GradientText
+                class="mb-2 rounded-2xl bg-white/95 px-4 py-2 dark:bg-[#080d1a]/95"
             >
+                <GradientText
+                    as="h1"
+                    class="text-center text-[clamp(2.25rem,10.5vw,3rem)] leading-none font-bold [--gradient-text-end:#be185d] [--gradient-text-last:#3730a3] [--gradient-text-middle:#7e22ce] [--gradient-text-start:#3730a3] sm:text-6xl md:text-8xl dark:[--gradient-text-end:#f9a8d4] dark:[--gradient-text-last:#a5b4fc] dark:[--gradient-text-middle:#d8b4fe] dark:[--gradient-text-start:#a5b4fc]"
+                    >{{ heroSettings.hero_title }}</GradientText
+                >
+            </div>
             <h2
                 v-if="heroSettings.hero_description"
                 class="mb-4 text-center text-2xl font-bold uppercase sm:text-3xl md:text-5xl"

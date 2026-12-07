@@ -734,6 +734,24 @@ onUnmounted(() => {
                         />
                     </linearGradient>
                     <linearGradient
+                        id="center-gradient"
+                        x1="50%"
+                        y1="0%"
+                        x2="50%"
+                        y2="100%"
+                    >
+                        <stop
+                            offset="10%"
+                            stop-color="#96b937"
+                            stop-opacity="0.9"
+                        />
+                        <stop
+                            offset="99%"
+                            stop-color="#209648"
+                            stop-opacity="0.1"
+                        />
+                    </linearGradient>
+                    <linearGradient
                         id="grad2"
                         x1="50%"
                         y1="0%"
@@ -1196,7 +1214,7 @@ onUnmounted(() => {
                             cx="0"
                             cy="50"
                             r="220"
-                            fill="url(#grad1)"
+                            fill="url(#center-gradient)"
                             opacity="0.4"
                         />
                     </g>
@@ -1206,7 +1224,7 @@ onUnmounted(() => {
                             cx="0"
                             cy="50"
                             r="150"
-                            fill="url(#grad1)"
+                            fill="url(#center-gradient)"
                             opacity="0.5"
                         />
                     </g>
@@ -1216,8 +1234,8 @@ onUnmounted(() => {
                             cx="0"
                             cy="50"
                             r="80"
-                            fill="#9e0"
-                            opacity="0.6"
+                            fill="#779d31"
+                            opacity="0.55"
                         />
                         <g class="m1Icon m1IconWeb" transform="translate(0,50)">
                             <circle
