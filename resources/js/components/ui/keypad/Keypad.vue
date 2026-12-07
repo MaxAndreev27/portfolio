@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import { useTrans } from '@/composables/useTrans';
 import { defineEmits, onMounted, ref } from 'vue';
 import keyClickUrl from '@/assets/sounds/keyClick.mp3';
 
 const emit = defineEmits(['keyPress']);
+const { t } = useTrans();
 
 interface KeyConfig {
     travel: number;
-    text: string;
     key: string;
     hue: number;
     saturation: number;
@@ -31,7 +32,6 @@ const config = ref<AppConfig>({
     exploded: false,
     one: {
         travel: 26,
-        text: 'ok',
         key: 'o',
         hue: 114,
         saturation: 1.4,
@@ -40,7 +40,6 @@ const config = ref<AppConfig>({
     },
     two: {
         travel: 26,
-        text: 'go',
         key: 'g',
         hue: 0,
         saturation: 0,
@@ -49,7 +48,6 @@ const config = ref<AppConfig>({
     },
     three: {
         travel: 18,
-        text: 'send',
         key: 'Enter',
         hue: 0,
         saturation: 0,
@@ -117,12 +115,6 @@ const updateKeyStyles = () => {
             key.style.setProperty('--saturate', cfg.saturation.toString());
             key.style.setProperty('--hue', cfg.hue.toString());
             key.style.setProperty('--brightness', cfg.brightness.toString());
-
-            // Update key text
-            const textElement = key.querySelector('.key__text');
-            if (textElement) {
-                textElement.textContent = cfg.text;
-            }
         }
     });
 };
@@ -175,7 +167,7 @@ const handleKeyPress = (event: PointerEvent, keyId: string) => {
         <div class="keypad__base">
             <img
                 src="@/assets/images/keypad-base.webp?format=auto&quality=86"
-                alt="keypad-base"
+                alt=""
                 width="400"
                 height="265"
             />
@@ -186,16 +178,17 @@ const handleKeyPress = (event: PointerEvent, keyId: string) => {
             id="one"
             class="key keypad__single keypad__single--left"
             :class="{ 'key--pressed': config.one.pressed }"
+            :aria-label="t('contactform.submit')"
             @click="(e) => handleKeyPress(e, 'one')"
         >
                             <span class="key__mask">
                                 <span class="key__content">
                                     <span class="key__text">{{
-                                            config.one.text
+                                            t('home.keypad.ok')
                                         }}</span>
                                     <img
                                         src="@/assets/images/keypad-single.webp?format=auto&quality=86"
-                                        alt="keypad-single"
+                                        alt=""
                                         width="156"
                                         height="139"
                                     />
@@ -208,16 +201,17 @@ const handleKeyPress = (event: PointerEvent, keyId: string) => {
             id="two"
             class="key keypad__single"
             :class="{ 'key--pressed': config.two.pressed }"
+            :aria-label="t('contactform.submit')"
             @click="(e) => handleKeyPress(e, 'two')"
         >
                             <span class="key__mask">
                                 <span class="key__content">
                                     <span class="key__text">{{
-                                            config.two.text
+                                            t('home.keypad.go')
                                         }}</span>
                                     <img
                                         src="@/assets/images/keypad-single.webp?format=auto&quality=86"
-                                        alt="keypad-single"
+                                        alt=""
                                         width="156"
                                         height="139"
                                     />
@@ -230,16 +224,17 @@ const handleKeyPress = (event: PointerEvent, keyId: string) => {
             id="three"
             class="key keypad__double"
             :class="{ 'key--pressed': config.three.pressed }"
+            :aria-label="t('contactform.submit')"
             @click="(e) => handleKeyPress(e, 'three')"
         >
                             <span class="key__mask">
                                 <span class="key__content">
                                     <span class="key__text">{{
-                                            config.three.text
+                                            t('home.keypad.send')
                                         }}</span>
                                     <img
                                         src="@/assets/images/keypad-double.webp?format=auto&quality=86"
-                                        alt="keypad-double"
+                                        alt=""
                                         width="253"
                                         height="197"
                                     />
@@ -268,7 +263,12 @@ const handleKeyPress = (event: PointerEvent, keyId: string) => {
         background: #0000;
         padding: 0;
         cursor: pointer;
-        outline: none;
+        &:focus-visible {
+            outline: 3px solid #4f46e5;
+            outline-offset: 3px;
+            clip-path: none;
+            mask: none;
+        }
 
         &[data-pressed='true'],
         &:active {
@@ -398,5 +398,9 @@ const handleKeyPress = (event: PointerEvent, keyId: string) => {
         transition: translate 0.12s ease-out;
         width: 100%;
     }
+}
+
+:global(.dark .keypad .key:focus-visible) {
+    outline-color: #a5b4fc;
 }
 </style>

@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
 import { GradientText } from '@/components/ui/gradient-text';
+import { useTrans } from '@/composables/useTrans';
 import { HeroSettings } from '@/types';
 import { computed, onMounted, ref } from 'vue';
 
 const props = defineProps<{
     heroSettings: HeroSettings;
 }>();
+
+const { t } = useTrans();
 
 const activeButtonsCount = computed(() => {
     let count = 0;
@@ -83,14 +86,14 @@ const goToContact = () => {
                 <img
                     v-if="heroSettings.hero_image"
                     :src="heroSettings.hero_image"
-                    alt="avatar"
+                    :alt="t('home.avatar')"
                     width="300"
                     height="300"
                     class="aspect-square size-full object-cover"
                     loading="eager"
                     fetchpriority="high"
                 />
-                <span v-else> avatar </span>
+                <span v-else>{{ t('home.avatar') }}</span>
             </div>
             <div
                 v-if="activeButtonsCount"

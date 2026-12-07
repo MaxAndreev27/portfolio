@@ -105,13 +105,13 @@ const visibleProjects = computed(() =>
                         :key="cat"
                         @click="activeCategory = cat"
                         :class="[
-                            'cursor-pointer rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-all duration-300',
+                            'cursor-pointer rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-300',
                             activeCategory === cat
                                 ? 'scale-105 transform border-indigo-600 bg-indigo-600 text-white shadow-md'
                                 : 'border-transparent bg-white text-gray-600 hover:border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-gray-600',
                         ]"
                     >
-                        {{ cat }}
+                        {{ cat === 'All' ? t('projects.all') : cat }}
                     </button>
                 </div>
 
@@ -175,7 +175,7 @@ const visibleProjects = computed(() =>
                     v-if="filteredProjects.length === 0"
                     class="py-20 text-center text-gray-500"
                 >
-                    No projects have been added yet.
+                    {{ t('projects.empty') }}
                 </div>
                 <div
                     v-if="

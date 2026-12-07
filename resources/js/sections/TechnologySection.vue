@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useTrans } from '@/composables/useTrans';
 import { onMounted, onUnmounted, ref } from 'vue';
 
+const { t } = useTrans();
 const sectionElement = ref<HTMLElement | null>(null);
 let observer: IntersectionObserver | null = null;
 let stopAnimations: (() => void) | null = null;
@@ -1237,12 +1239,12 @@ onUnmounted(() => {
                                 text-anchor="middle"
                                 dominant-baseline="middle"
                                 fill="rgba(255,255,255,0.9)"
-                                font-size="38"
+                                font-size="30"
                                 font-weight="700"
                                 letter-spacing="0.5"
                                 opacity="0.7"
                             >
-                                Click
+                                {{ t('home.click') }}
                             </text>
                         </g>
                     </g>
