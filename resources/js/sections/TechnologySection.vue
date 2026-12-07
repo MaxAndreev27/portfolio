@@ -203,14 +203,14 @@ async function initializeAnimations(root: HTMLElement) {
 
             .fromTo(
                 '.orb1',
-                { xPercent: -40, yPercent: -15 },
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
                         path: paths.line1,
                         start: 0.0,
-                        end: 0.2,
+                        end: 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -220,14 +220,14 @@ async function initializeAnimations(root: HTMLElement) {
             )
             .fromTo(
                 '.orb1b',
-                { xPercent: -40, yPercent: -15 },
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
                         path: paths.line1,
-                        start: 0.3,
-                        end: 0.5,
+                        start: 0.25,
+                        end: 0.35,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -237,14 +237,14 @@ async function initializeAnimations(root: HTMLElement) {
             )
             .fromTo(
                 '.orb1c',
-                { xPercent: -40, yPercent: -15 },
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
                         path: paths.line1,
-                        start: 0.6,
-                        end: 0.8,
+                        start: 0.5,
+                        end: 0.6,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -254,14 +254,48 @@ async function initializeAnimations(root: HTMLElement) {
             )
             .fromTo(
                 '.orb1d',
-                { xPercent: -40, yPercent: -15 },
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
                         path: paths.line1,
-                        start: 0.9,
-                        end: 1.05,
+                        start: 0.75,
+                        end: 0.85,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb4i',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line4,
+                        start: 7 / 9,
+                        end: 7 / 9 + 0.1,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb4j',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line4,
+                        start: 8 / 9,
+                        end: 8 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -272,65 +306,13 @@ async function initializeAnimations(root: HTMLElement) {
 
             .fromTo(
                 '.orb2',
-                { xPercent: -40, yPercent: -15 },
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
                         path: paths.line2,
                         start: 0.1,
-                        end: 0.25,
-                    },
-                    ease: 'none',
-                    yoyo: true,
-                    repeat: -1,
-                },
-                'orbs',
-            )
-            .fromTo(
-                '.orb2b',
-                { xPercent: -40, yPercent: -15 },
-                {
-                    xPercent: 0,
-                    yPercent: 0,
-                    motionPath: {
-                        path: paths.line2,
-                        start: 0.45,
-                        end: 0.6,
-                    },
-                    ease: 'none',
-                    yoyo: true,
-                    repeat: -1,
-                },
-                'orbs',
-            )
-            .fromTo(
-                '.orb2c',
-                { xPercent: -40, yPercent: -15 },
-                {
-                    xPercent: 0,
-                    yPercent: 0,
-                    motionPath: {
-                        path: paths.line2,
-                        start: 0.8,
-                        end: 0.95,
-                    },
-                    ease: 'none',
-                    yoyo: true,
-                    repeat: -1,
-                },
-                'orbs',
-            )
-
-            .fromTo(
-                '.orb3',
-                { xPercent: -40, yPercent: -15 },
-                {
-                    xPercent: 0,
-                    yPercent: 0,
-                    motionPath: {
-                        path: paths.line3,
-                        start: 0.05,
                         end: 0.2,
                     },
                     ease: 'none',
@@ -340,14 +322,14 @@ async function initializeAnimations(root: HTMLElement) {
                 'orbs',
             )
             .fromTo(
-                '.orb3b',
-                { xPercent: -40, yPercent: -15 },
+                '.orb2b',
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
-                        path: paths.line3,
-                        start: 0.25,
+                        path: paths.line2,
+                        start: 0.3,
                         end: 0.4,
                     },
                     ease: 'none',
@@ -357,15 +339,15 @@ async function initializeAnimations(root: HTMLElement) {
                 'orbs',
             )
             .fromTo(
-                '.orb3c',
-                { xPercent: -40, yPercent: -15 },
+                '.orb2c',
+                { xPercent: -40, yPercent: -40 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -40,
+                    yPercent: -40,
                     motionPath: {
-                        path: paths.line3,
+                        path: paths.line2,
                         start: 0.5,
-                        end: 0.65,
+                        end: 0.6,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -374,15 +356,15 @@ async function initializeAnimations(root: HTMLElement) {
                 'orbs',
             )
             .fromTo(
-                '.orb3d',
-                { xPercent: -40, yPercent: -15 },
+                '.orb2d',
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
-                        path: paths.line3,
+                        path: paths.line2,
                         start: 0.7,
-                        end: 0.85,
+                        end: 0.8,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -391,100 +373,13 @@ async function initializeAnimations(root: HTMLElement) {
                 'orbs',
             )
             .fromTo(
-                '.orb3e',
-                { xPercent: -40, yPercent: -15 },
+                '.orb2e',
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
-                        path: paths.line3,
-                        start: 0.9,
-                        end: 1.05,
-                    },
-                    ease: 'none',
-                    yoyo: true,
-                    repeat: -1,
-                },
-                'orbs',
-            )
-
-            .fromTo(
-                '.orb4b',
-                { xPercent: -40, yPercent: -15 },
-                {
-                    xPercent: 0,
-                    yPercent: 0,
-                    motionPath: {
-                        path: paths.line4,
-                        start: 0.25,
-                        end: 0.4,
-                    },
-                    ease: 'none',
-                    yoyo: true,
-                    repeat: -1,
-                },
-                'orbs',
-            )
-            .fromTo(
-                '.orb4c',
-                { xPercent: -40, yPercent: -15 },
-                {
-                    xPercent: 0,
-                    yPercent: 0,
-                    motionPath: {
-                        path: paths.line4,
-                        start: 0.5,
-                        end: 0.65,
-                    },
-                    ease: 'none',
-                    yoyo: true,
-                    repeat: -1,
-                },
-                'orbs',
-            )
-            .fromTo(
-                '.orb4d',
-                { xPercent: -40, yPercent: -15 },
-                {
-                    xPercent: 0,
-                    yPercent: 0,
-                    motionPath: {
-                        path: paths.line4,
-                        start: 0.75,
-                        end: 0.9,
-                    },
-                    ease: 'none',
-                    yoyo: true,
-                    repeat: -1,
-                },
-                'orbs',
-            )
-            .fromTo(
-                '.orb4e',
-                { xPercent: -40, yPercent: -15 },
-                {
-                    xPercent: 0,
-                    yPercent: 0,
-                    motionPath: {
-                        path: paths.line4,
-                        start: 1.0,
-                        end: 1.15,
-                    },
-                    ease: 'none',
-                    yoyo: true,
-                    repeat: -1,
-                },
-                'orbs',
-            )
-
-            .fromTo(
-                '.orb4d',
-                { xPercent: -40, yPercent: -20 },
-                {
-                    xPercent: 0,
-                    yPercent: 0,
-                    motionPath: {
-                        path: paths.line4,
+                        path: paths.line2,
                         start: 0.9,
                         end: 1.0,
                     },
@@ -496,15 +391,117 @@ async function initializeAnimations(root: HTMLElement) {
             )
 
             .fromTo(
-                '.orb4e',
-                { xPercent: -40, yPercent: -15 },
+                '.orb3',
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
-                        path: paths.line4,
-                        start: 0.3,
-                        end: 0.45,
+                        path: paths.line3,
+                        start: 0.03,
+                        end: 0.13,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb3b',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line3,
+                        start: 0.03 + 1 / 7,
+                        end: 0.13 + 1 / 7,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb3c',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line3,
+                        start: 0.03 + 2 / 7,
+                        end: 0.13 + 2 / 7,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb3d',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line3,
+                        start: 0.03 + 3 / 7,
+                        end: 0.13 + 3 / 7,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb3e',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line3,
+                        start: 0.03 + 4 / 7,
+                        end: 0.13 + 4 / 7,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb3f',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line3,
+                        start: 0.03 + 5 / 7,
+                        end: 0.13 + 5 / 7,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb3g',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line3,
+                        start: 0.03 + 6 / 7,
+                        end: 0.13 + 6 / 7,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -514,15 +511,117 @@ async function initializeAnimations(root: HTMLElement) {
             )
 
             .fromTo(
-                '.orb4f',
-                { xPercent: -40, yPercent: -15 },
+                '.orb4b',
+                { xPercent: -50, yPercent: -50 },
                 {
-                    xPercent: 0,
-                    yPercent: 0,
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line4,
+                        start: 1 / 9,
+                        end: 1 / 9 + 0.1,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb4c',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line4,
+                        start: 3 / 9,
+                        end: 3 / 9 + 0.1,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb4d',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line4,
+                        start: 5 / 9,
+                        end: 5 / 9 + 0.1,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb4e',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line4,
+                        start: 6 / 9,
+                        end: 6 / 9 + 0.1,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb4f',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
                     motionPath: {
                         path: paths.line4,
                         start: 0.0,
-                        end: 0.15,
+                        end: 0.1,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb4g',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line4,
+                        start: 2 / 9,
+                        end: 2 / 9 + 0.1,
+                    },
+                    ease: 'none',
+                    yoyo: true,
+                    repeat: -1,
+                },
+                'orbs',
+            )
+            .fromTo(
+                '.orb4h',
+                { xPercent: -50, yPercent: -50 },
+                {
+                    xPercent: -50,
+                    yPercent: -50,
+                    motionPath: {
+                        path: paths.line4,
+                        start: 4 / 9,
+                        end: 4 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -739,6 +838,74 @@ onUnmounted(() => {
                                 preserveAspectRatio="xMidYMid meet"
                             />
                         </g>
+                        <g class="m1Orb orb4g">
+                            <circle
+                                cx="40"
+                                cy="40"
+                                r="40"
+                                stroke="#f0f6fc"
+                                fill="#f0f6fc"
+                            />
+                            <image
+                                href="@/assets/images/logo/logoFigma.svg"
+                                x="0"
+                                y="0"
+                                width="80"
+                                height="80"
+                                preserveAspectRatio="xMidYMid meet"
+                            />
+                        </g>
+                        <g class="m1Orb orb4h">
+                            <circle
+                                cx="40"
+                                cy="40"
+                                r="40"
+                                stroke="#f0f6fc"
+                                fill="#f0f6fc"
+                            />
+                            <image
+                                href="@/assets/images/logo/logoRabbitmq.svg"
+                                x="0"
+                                y="0"
+                                width="80"
+                                height="80"
+                                preserveAspectRatio="xMidYMid meet"
+                            />
+                        </g>
+                        <g class="m1Orb orb4i">
+                            <circle
+                                cx="40"
+                                cy="40"
+                                r="40"
+                                stroke="#f0f6fc"
+                                fill="#f0f6fc"
+                            />
+                            <image
+                                href="@/assets/images/logo/logoPython.svg"
+                                x="0"
+                                y="0"
+                                width="80"
+                                height="80"
+                                preserveAspectRatio="xMidYMid meet"
+                            />
+                        </g>
+                        <g class="m1Orb orb4j">
+                            <circle
+                                cx="40"
+                                cy="40"
+                                r="40"
+                                stroke="#f0f6fc"
+                                fill="#f0f6fc"
+                            />
+                            <image
+                                href="@/assets/images/logo/logoGo.svg"
+                                x="0"
+                                y="0"
+                                width="80"
+                                height="80"
+                                preserveAspectRatio="xMidYMid meet"
+                            />
+                        </g>
                     </g>
                     <g class="m1_cGroup">
                         <!-- Background elements first -->
@@ -811,6 +978,40 @@ onUnmounted(() => {
                                 preserveAspectRatio="xMidYMid meet"
                             />
                         </g>
+                        <g class="m1Orb orb3f">
+                            <circle
+                                cx="40"
+                                cy="40"
+                                r="40"
+                                stroke="#f0f6fc"
+                                fill="#f0f6fc"
+                            />
+                            <image
+                                href="@/assets/images/logo/logoAnsible.svg"
+                                x="0"
+                                y="0"
+                                width="80"
+                                height="80"
+                                preserveAspectRatio="xMidYMid meet"
+                            />
+                        </g>
+                        <g class="m1Orb orb3g">
+                            <circle
+                                cx="40"
+                                cy="40"
+                                r="40"
+                                stroke="#f0f6fc"
+                                fill="#f0f6fc"
+                            />
+                            <image
+                                href="@/assets/images/logo/logoOpenTofu.svg"
+                                x="0"
+                                y="0"
+                                width="80"
+                                height="80"
+                                preserveAspectRatio="xMidYMid meet"
+                            />
+                        </g>
                     </g>
                     <g class="m1_cGroup">
                         <!-- Background elements first -->
@@ -864,6 +1065,40 @@ onUnmounted(() => {
                             />
                             <image
                                 href="@/assets/images/logo/logoLaravel.webp"
+                                x="0"
+                                y="0"
+                                width="80"
+                                height="80"
+                                preserveAspectRatio="xMidYMid meet"
+                            />
+                        </g>
+                        <g class="m1Orb orb2d">
+                            <circle
+                                cx="40"
+                                cy="40"
+                                r="40"
+                                stroke="#f0f6fc"
+                                fill="#f0f6fc"
+                            />
+                            <image
+                                href="@/assets/images/logo/logoDjango.svg"
+                                x="0"
+                                y="0"
+                                width="80"
+                                height="80"
+                                preserveAspectRatio="xMidYMid meet"
+                            />
+                        </g>
+                        <g class="m1Orb orb2e">
+                            <circle
+                                cx="40"
+                                cy="40"
+                                r="40"
+                                stroke="#f0f6fc"
+                                fill="#f0f6fc"
+                            />
+                            <image
+                                href="@/assets/images/logo/logoFastAPI.svg"
                                 x="0"
                                 y="0"
                                 width="80"
