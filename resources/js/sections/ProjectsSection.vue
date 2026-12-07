@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import ProjectCard from '@/components/ProjectCard.vue';
+import { Button } from '@/components/ui/button';
 import { useTrans } from '@/composables/useTrans';
 import { Project, ProjectsSettings } from '@/types';
-import { computed, ref } from 'vue';
+import { useMediaQuery } from '@vueuse/core';
+import { computed, onMounted, ref, watch } from 'vue';
 
 const props = defineProps<{
     projects: Project[];
@@ -13,6 +15,27 @@ const { t } = useTrans();
 
 const activeCategory = ref('All');
 const sortBy = ref('newest'); // 'newest', 'oldest', 'alphabetical'
+const showAllProjects = ref(false);
+const isMounted = ref(false);
+const isMedium = useMediaQuery('(min-width: 48rem)');
+const isLarge = useMediaQuery('(min-width: 64rem)');
+const isExtraLarge = useMediaQuery('(min-width: 80rem)');
+
+onMounted(() => {
+    isMounted.value = true;
+});
+
+const initialProjectCount = computed(() => {
+    if (!isMounted.value) return 2;
+    if (isExtraLarge.value) return 8;
+    if (isLarge.value) return 6;
+    if (isMedium.value) return 4;
+    return 2;
+});
+
+watch([activeCategory, sortBy], () => {
+    showAllProjects.value = false;
+});
 
 const categories = computed(() => {
     const tags = props.projects.flatMap((p) => p.tags || []);
@@ -47,24 +70,30 @@ const filteredProjects = computed(() => {
 
     return result;
 });
+
+const visibleProjects = computed(() =>
+    showAllProjects.value
+        ? filteredProjects.value
+        : filteredProjects.value.slice(0, initialProjectCount.value),
+);
 </script>
 
 <template>
     <section
         id="main-projects"
-        class="main-projects w-full px-5 py-20 dark:bg-gray-900"
+        class="main-projects w-full px-5 py-14 md:py-20"
     >
         <div class="mx-auto max-w-7xl">
             <div class="mb-12">
                 <h2
                     v-if="projectsSettings.projects_title"
-                    class="text-4xl font-extrabold text-gray-900 sm:text-4xl dark:text-white"
+                    class="text-4xl font-bold text-gray-900 md:text-5xl dark:text-white"
                 >
                     {{ projectsSettings.projects_title }}
                 </h2>
                 <div
                     v-if="projectsSettings.projects_title"
-                    class="mt-2 h-1.5 w-20 rounded-full bg-indigo-600"
+                    class="mt-2 h-1.5 w-20 rounded-full bg-(--home-accent-solid)"
                 ></div>
             </div>
             <div
@@ -76,13 +105,13 @@ const filteredProjects = computed(() => {
                         :key="cat"
                         @click="activeCategory = cat"
                         :class="[
-                            'cursor-pointer rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-all duration-300',
+                            'cursor-pointer rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-300',
                             activeCategory === cat
-                                ? 'scale-105 transform border-indigo-600 bg-indigo-600 text-white shadow-md'
+                                ? 'scale-105 transform border-(--home-accent-solid) bg-(--home-accent-solid) text-white shadow-md'
                                 : 'border-transparent bg-white text-gray-600 hover:border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-gray-600',
                         ]"
                     >
-                        {{ cat }}
+                        {{ cat === 'All' ? t('projects.all') : cat }}
                     </button>
                 </div>
 
@@ -130,12 +159,13 @@ const filteredProjects = computed(() => {
 
             <div class="relative">
                 <TransitionGroup
+                    id="projects-list"
                     name="project-list"
                     tag="div"
                     class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
                 >
                     <ProjectCard
-                        v-for="project in filteredProjects"
+                        v-for="project in visibleProjects"
                         :key="project.id"
                         :project="project"
                     />
@@ -145,7 +175,24 @@ const filteredProjects = computed(() => {
                     v-if="filteredProjects.length === 0"
                     class="py-20 text-center text-gray-500"
                 >
-                    No projects have been added yet.
+                    {{ t('projects.empty') }}
+                </div>
+                <div
+                    v-if="
+                        !showAllProjects &&
+                        filteredProjects.length > initialProjectCount
+                    "
+                    class="mt-10 flex justify-center"
+                >
+                    <Button
+                        type="button"
+                        size="xl"
+                        class="cursor-pointer rounded-lg bg-(--home-accent-solid) text-white hover:bg-(--home-accent-hover)"
+                        aria-controls="projects-list"
+                        @click="showAllProjects = true"
+                    >
+                        {{ t('projects.show-more') }}
+                    </Button>
                 </div>
             </div>
         </div>

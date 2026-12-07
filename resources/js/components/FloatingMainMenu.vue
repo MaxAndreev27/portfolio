@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppearanceTabs from '@/components/AppearanceTabs.vue';
+import { useTrans } from '@/composables/useTrans';
 import { MenuSettings } from '@/types';
 import { onMounted, onUnmounted, ref } from 'vue';
 import LocaleSwitcher from './LocaleSwitcher.vue';
@@ -10,6 +11,7 @@ const props = defineProps<{
 
 const mobileOpen = ref(false);
 const activeSection = ref('');
+const { t } = useTrans();
 
 const toggleMobile = () => (mobileOpen.value = !mobileOpen.value);
 
@@ -97,16 +99,22 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <header class="fixed top-5 z-50 mx-auto w-full max-w-360 px-5">
+    <header
+        class="fixed top-5 z-50 mx-auto w-full max-w-360 px-5 max-[319px]:px-2"
+    >
         <nav
-            class="grid grid-cols-[max-content_1fr_max-content] items-center gap-4 rounded-full bg-(--navbar) px-5 shadow ring-1 ring-black/5 backdrop-blur-lg backdrop-contrast-105 backdrop-saturate-150 dark:ring-white/10"
+            class="grid grid-cols-[max-content_1fr] items-center gap-1 rounded-full bg-(--navbar) px-3 shadow ring-1 ring-black/5 backdrop-blur-lg backdrop-contrast-105 backdrop-saturate-150 max-[319px]:px-2 sm:gap-4 sm:px-5 md:grid-cols-[max-content_1fr_max-content] dark:ring-white/10"
         >
-            <a href="/" class="logo hidden justify-self-start lg:flex">
+            <a
+                href="/"
+                :aria-label="t('home.home-link')"
+                class="logo hidden justify-self-start lg:flex"
+            >
                 <img
                     src="@/assets/images/cicd.svg"
                     width="80"
                     height="40"
-                    alt="logo"
+                    alt=""
                 />
             </a>
 
@@ -115,16 +123,15 @@ onUnmounted(() => {
                 class="flex h-13.75 items-center justify-self-center md:hidden"
                 :aria-expanded="mobileOpen"
                 aria-controls="main-menu"
-                aria-label="Open main menu"
+                :aria-label="
+                    t(mobileOpen ? 'home.close-menu' : 'home.open-menu')
+                "
             >
                 <span
                     :class="['hamburger', { open: mobileOpen }]"
                     aria-hidden="true"
                 >
                     <span></span><span></span><span></span>
-                </span>
-                <span class="sr-only">
-                    {{ mobileOpen ? 'Close menu' : 'Open menu' }}
                 </span>
             </button>
 
@@ -194,8 +201,12 @@ onUnmounted(() => {
             </ul>
 
             <div class="inline-flex justify-self-end">
-                <LocaleSwitcher />
-                <AppearanceTabs class="isolate justify-self-end" />
+                <LocaleSwitcher class="max-[319px]:mx-0" />
+                <AppearanceTabs
+                    :show-system="false"
+                    compact
+                    class="isolate justify-self-end"
+                />
             </div>
         </nav>
     </header>
@@ -217,6 +228,17 @@ nav > button {
     line-height: 0;
     background: transparent;
     box-sizing: border-box;
+}
+
+nav a:focus-visible,
+nav button:focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+:global(.dark header nav a:focus-visible),
+:global(.dark header nav button:focus-visible) {
+    outline-color: #a5b4fc;
 }
 
 nav > ul {
@@ -248,7 +270,7 @@ nav > ul li a {
 }
 
 nav > ul li a.active {
-    color: var(--color-pink-600);
+    color: var(--home-accent);
     transform: translateY(-2px);
 }
 

@@ -30,16 +30,15 @@ const props = withDefaults(defineProps<Props>(), {
 
 <style scoped>
 .timeline {
-    border-left: 4px solid #38bdf8;
+    border-left: 4px solid var(--home-accent);
     border-bottom-right-radius: 4px;
     border-top-right-radius: 4px;
     background: rgba(255, 255, 255, 0.03);
     position: relative;
-    line-height: 1.4em;
-    padding: 50px;
+    line-height: 1.5;
+    padding: 24px;
     list-style: none;
     text-align: left;
-    font-weight: 100;
 }
 
 .timeline h3 {
@@ -48,11 +47,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 .timeline-content :deep(a) {
     font-weight: 700;
-    color: var(--color-pink-700);
-}
-
-.dark .timeline-content :deep(a) {
-    color: var(--color-pink-400);
+    color: var(--home-accent);
 }
 
 .timeline .event {
@@ -81,8 +76,8 @@ const props = withDefaults(defineProps<Props>(), {
     min-width: 120px;
 }
 .timeline .event:after {
-    box-shadow: 0 0 0 4px #38bdf8;
-    left: -57.85px;
+    box-shadow: 0 0 0 4px var(--home-accent);
+    left: -31.5px;
     background: #313533; /* lighten(#252827, 5%) */
     border-radius: 50%;
     height: 11px;
@@ -91,9 +86,13 @@ const props = withDefaults(defineProps<Props>(), {
     top: 10px;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 768px) {
     .timeline {
-        padding-right: 25px;
+        padding: 40px;
+    }
+
+    .timeline .event:after {
+        left: -47.5px;
     }
 }
 </style>

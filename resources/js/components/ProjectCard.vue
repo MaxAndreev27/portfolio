@@ -1,18 +1,23 @@
 <script setup lang="ts">
+import { useTrans } from '@/composables/useTrans';
 import { Project } from '@/types';
+import { computed } from 'vue';
 
 const props = defineProps<{
     project: Project;
 }>();
 
-const year = props.project.completed_at
-    ? new Date(props.project.completed_at).getFullYear()
-    : 'In Progress';
+const { t } = useTrans();
+const year = computed(() =>
+    props.project.completed_at
+        ? new Date(props.project.completed_at).getFullYear()
+        : t('projects.in-progress'),
+);
 </script>
 
 <template>
     <div
-        class="project-card group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-background shadow-sm dark:border-gray-700 dark:bg-gray-800"
+        class="project-card group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
     >
         <div class="relative aspect-video overflow-hidden">
             <img
@@ -30,7 +35,9 @@ const year = props.project.completed_at
                 v-else
                 class="flex h-full w-full items-center justify-center bg-gray-200 dark:bg-gray-700"
             >
-                <span class="text-md text-gray-400">No Image</span>
+                <span class="text-md text-gray-400">{{
+                    t('projects.no-image')
+                }}</span>
             </div>
 
             <div
@@ -48,7 +55,7 @@ const year = props.project.completed_at
             </h3>
 
             <p
-                class="text-md mb-3 line-clamp-3 text-gray-600 dark:text-gray-400"
+                class="text-md mb-3 line-clamp-3 text-gray-600 dark:text-gray-300"
             >
                 {{ project.excerpt }}
             </p>
@@ -70,9 +77,14 @@ const year = props.project.completed_at
                     v-if="project.github_url"
                     :href="project.github_url"
                     target="_blank"
-                    class="text-md flex items-center font-medium text-gray-700 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                    class="text-md flex items-center font-medium text-gray-700 transition-colors hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-gray-300 dark:hover:text-white dark:focus-visible:outline-indigo-300"
                     title="GitHub"
-                    :aria-label="`GitHub repository for ${project.title}`"
+                    :aria-label="
+                        t('projects.github-for').replace(
+                            ':project',
+                            project.title,
+                        )
+                    "
                 >
                     <svg
                         class="mr-1 h-5 w-5"
@@ -90,9 +102,14 @@ const year = props.project.completed_at
                     v-if="project.url"
                     :href="project.url"
                     target="_blank"
-                    class="text-md flex items-center font-medium text-indigo-700 transition-colors hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
-                    title="To site"
-                    :aria-label="`Visit live site for ${project.title}`"
+                    class="text-md flex items-center font-medium text-(--home-accent) transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-300"
+                    :title="t('projects.visit-site')"
+                    :aria-label="
+                        t('projects.visit-site-for').replace(
+                            ':project',
+                            project.title,
+                        )
+                    "
                 >
                     <svg
                         class="mr-1 h-5 w-5"
@@ -107,7 +124,7 @@ const year = props.project.completed_at
                             d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                         />
                     </svg>
-                    To site
+                    {{ t('projects.visit-site') }}
                 </a>
 
                 <!-- <a
