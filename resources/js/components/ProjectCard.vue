@@ -17,7 +17,7 @@ const year = computed(() =>
 
 <template>
     <div
-        class="project-card group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-background shadow-sm dark:border-gray-700 dark:bg-gray-800"
+        class="project-card group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
     >
         <div class="relative aspect-video overflow-hidden">
             <img
@@ -55,7 +55,7 @@ const year = computed(() =>
             </h3>
 
             <p
-                class="text-md mb-3 line-clamp-3 text-gray-600 dark:text-gray-400"
+                class="text-md mb-3 line-clamp-3 text-gray-600 dark:text-gray-300"
             >
                 {{ project.excerpt }}
             </p>
@@ -77,7 +77,7 @@ const year = computed(() =>
                     v-if="project.github_url"
                     :href="project.github_url"
                     target="_blank"
-                    class="text-md flex items-center font-medium text-gray-700 transition-colors hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-gray-400 dark:hover:text-white dark:focus-visible:outline-indigo-300"
+                    class="text-md flex items-center font-medium text-gray-700 transition-colors hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-gray-300 dark:hover:text-white dark:focus-visible:outline-indigo-300"
                     title="GitHub"
                     :aria-label="
                         t('projects.github-for').replace(
@@ -102,7 +102,7 @@ const year = computed(() =>
                     v-if="project.url"
                     :href="project.url"
                     target="_blank"
-                    class="text-md flex items-center font-medium text-indigo-700 transition-colors hover:text-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-indigo-400 dark:hover:text-indigo-300 dark:focus-visible:outline-indigo-300"
+                    class="text-md flex items-center font-medium text-(--home-accent) transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-300"
                     :title="t('projects.visit-site')"
                     :aria-label="
                         t('projects.visit-site-for').replace(

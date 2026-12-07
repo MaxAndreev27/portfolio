@@ -270,7 +270,7 @@ nav > ul li a {
 }
 
 nav > ul li a.active {
-    color: var(--color-pink-600);
+    color: var(--home-accent);
     transform: translateY(-2px);
 }
 

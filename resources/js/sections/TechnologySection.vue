@@ -700,16 +700,11 @@ onUnmounted(() => {
     <section
         ref="sectionElement"
         id="main-technology"
-        class="main-technology relative w-full overflow-hidden bg-black"
-        style="
-            background-image: linear-gradient(
-                180deg,
-                rgba(0, 255, 200, 0.1) 25%,
-                rgba(200, 255, 0, 0.2) 99%
-            );
-        "
+        class="main-technology relative w-full overflow-hidden bg-background px-5 py-8 dark:bg-black dark:bg-[linear-gradient(180deg,var(--background)_0%,#061b16_12%,#202902_88%,var(--background)_100%)] dark:px-0 dark:py-0"
     >
-        <div class="container mx-auto max-w-4xl overflow-visible px-0">
+        <div
+            class="container mx-auto max-w-4xl overflow-hidden rounded-3xl bg-[linear-gradient(180deg,#061b16,#202902)] px-0 dark:overflow-visible dark:rounded-none dark:bg-none"
+        >
             <svg
                 class="main1 block h-auto w-full overflow-visible sm:w-full"
                 viewBox="-700 -600 1400 1400"

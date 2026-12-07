@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { BemineText } from '@/components/ui/bemine-text';
 import { TimelineList } from '@/components/ui/timeline-list';
 import { AboutSettings } from '@/types';
 
@@ -9,14 +8,14 @@ defineProps<{
 </script>
 
 <template>
-    <section id="main-about" class="main-about w-full px-5">
+    <section id="main-about" class="main-about w-full px-5 py-14 md:py-20">
         <div
-            class="container mx-auto my-15 flex max-w-5xl flex-col items-center justify-center md:my-20"
+            class="container mx-auto flex max-w-5xl flex-col items-center justify-center"
         >
-            <BemineText
+            <h2
                 v-if="aboutSettings.about_title"
-                class="text-5xl font-bold md:text-6xl"
-                >{{ aboutSettings.about_title }}</BemineText
+                class="text-center text-4xl font-bold md:text-5xl"
+                >{{ aboutSettings.about_title }}</h2
             >
 
             <TimelineList
@@ -25,7 +24,7 @@ defineProps<{
                     aboutSettings.about_timeline.length > 0
                 "
                 :aboutTimeline="aboutSettings.about_timeline"
-                class="my-10 text-lg sm:text-xl md:text-2xl"
+                class="my-8 text-base md:my-10 md:text-lg"
             />
 
             <ul
@@ -33,12 +32,12 @@ defineProps<{
                     aboutSettings.about_skills &&
                     aboutSettings.about_skills.length > 0
                 "
-                class="flex w-full list-inside list-disc list-image-[url(@/assets/images/checkmark.svg)] flex-col items-start text-left text-xl sm:text-2xl md:text-3xl"
+                class="flex w-full list-none flex-col gap-4 text-left text-base leading-relaxed md:text-lg"
             >
                 <li
                     v-for="(skill, index) in aboutSettings.about_skills"
                     :key="index"
-                    class="mb-4 text-justify"
+                    class="skill relative pl-7"
                 >
                     <span class="font-semibold">{{ skill.category }}:</span>
                     {{ skill.content }}
@@ -51,5 +50,16 @@ defineProps<{
 <style scoped>
 .main-about {
     font-family: 'Onest', sans-serif;
+}
+
+.skill::before {
+    position: absolute;
+    top: 0.3em;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    content: '';
+    background-color: var(--home-accent);
+    mask: url('@/assets/images/checkmark.svg') center / contain no-repeat;
 }
 </style>

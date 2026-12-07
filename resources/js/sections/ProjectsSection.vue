@@ -81,19 +81,19 @@ const visibleProjects = computed(() =>
 <template>
     <section
         id="main-projects"
-        class="main-projects w-full px-5 py-20 dark:bg-gray-900"
+        class="main-projects w-full px-5 py-14 md:py-20"
     >
         <div class="mx-auto max-w-7xl">
             <div class="mb-12">
                 <h2
                     v-if="projectsSettings.projects_title"
-                    class="text-4xl font-extrabold text-gray-900 sm:text-4xl dark:text-white"
+                    class="text-4xl font-bold text-gray-900 md:text-5xl dark:text-white"
                 >
                     {{ projectsSettings.projects_title }}
                 </h2>
                 <div
                     v-if="projectsSettings.projects_title"
-                    class="mt-2 h-1.5 w-20 rounded-full bg-indigo-600"
+                    class="mt-2 h-1.5 w-20 rounded-full bg-(--home-accent-solid)"
                 ></div>
             </div>
             <div
@@ -107,7 +107,7 @@ const visibleProjects = computed(() =>
                         :class="[
                             'cursor-pointer rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-300',
                             activeCategory === cat
-                                ? 'scale-105 transform border-indigo-600 bg-indigo-600 text-white shadow-md'
+                                ? 'scale-105 transform border-(--home-accent-solid) bg-(--home-accent-solid) text-white shadow-md'
                                 : 'border-transparent bg-white text-gray-600 hover:border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-gray-600',
                         ]"
                     >
@@ -187,7 +187,7 @@ const visibleProjects = computed(() =>
                     <Button
                         type="button"
                         size="xl"
-                        class="cursor-pointer"
+                        class="cursor-pointer rounded-lg bg-(--home-accent-solid) text-white hover:bg-(--home-accent-hover)"
                         aria-controls="projects-list"
                         @click="showAllProjects = true"
                     >

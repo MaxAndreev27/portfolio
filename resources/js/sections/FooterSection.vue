@@ -12,7 +12,7 @@ defineProps<{
         class="footer-hero footer mx-auto mt-15 mb-5 flex w-full max-w-360 justify-center bg-transparent px-5"
     >
         <div
-            class="footer-container mx-auto w-full rounded-xl border border-border bg-card p-4 shadow sm:p-8"
+            class="footer-container mx-auto w-full rounded-2xl border border-border bg-card p-4 shadow sm:p-8"
         >
             <div
                 v-if="

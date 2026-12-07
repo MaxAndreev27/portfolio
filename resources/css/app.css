@@ -127,6 +127,9 @@
     --sidebar-ring: hsl(217.2 91.2% 59.8%);
     --sidebar: hsl(0 0% 98%);
     --main-hero-background: hsl(0, 0%, 92%);
+    --home-accent: var(--color-indigo-700);
+    --home-accent-solid: var(--color-indigo-600);
+    --home-accent-hover: var(--color-indigo-700);
     --color-pink-600: theme('colors.pink.600');
 }
 
@@ -167,6 +170,7 @@
     --sidebar-ring: hsl(217.2 91.2% 59.8%);
     --sidebar: hsl(240 5.9% 10%);
     --main-hero-background: hsl(230, 10%, 13%);
+    --home-accent: var(--color-indigo-300);
     --color-pink-600: theme('colors.pink.400');
 }
 

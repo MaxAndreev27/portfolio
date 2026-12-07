@@ -66,7 +66,11 @@ const goToContact = () => {
         ]"
     >
         <div
-            class="container mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 hidden bg-[#060a18]/80 dark:block"
+        ></div>
+        <div
+            class="relative container z-10 mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center"
         >
             <GradientText
                 v-if="heroSettings.hero_title"
@@ -101,7 +105,7 @@ const goToContact = () => {
             >
                 <Button
                     v-if="heroSettings.hero_button_about"
-                    class="cursor-pointer text-xl md:text-2xl"
+                    class="cursor-pointer rounded-lg bg-(--home-accent-solid) px-4 text-base text-white hover:bg-(--home-accent-hover) sm:px-6 sm:text-xl md:text-2xl"
                     variant="default"
                     size="xl2"
                     @click="goToAbout"
@@ -109,7 +113,7 @@ const goToContact = () => {
                 >
                 <Button
                     v-if="heroSettings.hero_button_contact"
-                    class="cursor-pointer text-xl md:text-2xl"
+                    class="cursor-pointer rounded-lg px-4 text-base sm:px-6 sm:text-xl md:text-2xl"
                     variant="secondary"
                     size="xl2"
                     @click="goToContact"

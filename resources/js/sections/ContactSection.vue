@@ -4,7 +4,6 @@ import InputError from '@/components/InputError.vue';
 import { AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { GlitchText } from '@/components/ui/glitch-text';
 import { Input } from '@/components/ui/input';
 import { Keypad } from '@/components/ui/keypad';
 import { Label } from '@/components/ui/label';
@@ -70,18 +69,18 @@ const handleKeyPress = () => {
 </script>
 
 <template>
-    <section id="main-contact" class="main-contact w-full px-5">
-        <div class="container mx-auto my-15 max-w-4xl md:my-20">
+    <section id="main-contact" class="main-contact w-full px-5 py-14 md:py-20">
+        <div class="container mx-auto max-w-4xl">
             <div class="grid md:grid-cols-2">
                 <div>
-                    <Card class="rounded-xl">
+                    <Card class="rounded-2xl">
                         <CardHeader class="px-4 pt-4 pb-0 text-center sm:px-10">
-                            <GlitchText
+                            <h2
                                 v-if="contactSettings.contact_title"
-                                class="content-center text-4xl font-bold sm:text-5xl lg:text-6xl"
+                                class="text-4xl font-bold md:text-5xl"
                             >
                                 {{ contactSettings.contact_title }}
-                            </GlitchText>
+                            </h2>
                         </CardHeader>
                         <CardContent class="p-4 sm:px-10">
                             <Form
@@ -91,14 +90,14 @@ const handleKeyPress = () => {
                             >
                                 <div class="grid gap-4">
                                     <div class="grid gap-2">
-                                        <Label class="text-lg" for="name"
+                                        <Label class="text-base" for="name"
                                             >{{ t('contactform.name')
                                             }}<span class="text-pink-600"
                                                 >*</span
                                             >
                                         </Label>
                                         <Input
-                                            class="text-lg"
+                                            class="h-12 rounded-lg text-base"
                                             id="name"
                                             type="text"
                                             name="name"
@@ -115,14 +114,14 @@ const handleKeyPress = () => {
                                         />
                                     </div>
                                     <div class="grid gap-2">
-                                        <Label class="text-lg" for="email"
+                                        <Label class="text-base" for="email"
                                             >{{ t('contactform.email')
                                             }}<span class="text-pink-600"
                                                 >*</span
                                             ></Label
                                         >
                                         <Input
-                                            class="text-lg"
+                                            class="h-12 rounded-lg text-base"
                                             id="email"
                                             type="email"
                                             name="email"
@@ -139,14 +138,14 @@ const handleKeyPress = () => {
                                         />
                                     </div>
                                     <div class="grid gap-2">
-                                        <Label class="text-lg" for="message"
+                                        <Label class="text-base" for="message"
                                             >{{ t('contactform.message')
                                             }}<span class="text-pink-600"
                                                 >*</span
                                             ></Label
                                         >
                                         <Textarea
-                                            class="h-30 text-lg"
+                                            class="h-30 rounded-lg text-base"
                                             id="message"
                                             name="message"
                                             required
@@ -164,7 +163,7 @@ const handleKeyPress = () => {
                                     <Button
                                         type="submit"
                                         size="xl"
-                                        class="mt-4 w-full cursor-pointer"
+                                        class="mt-4 w-full cursor-pointer rounded-lg bg-(--home-accent-solid) text-white hover:bg-(--home-accent-hover)"
                                         :disabled="form.processing"
                                         data-test="login-button"
                                     >
@@ -250,6 +249,6 @@ const handleKeyPress = () => {
 }
 
 .dark .main-contact:before {
-    --line: hsla(0, 0%, 100%, 0.8);
+    --line: hsla(0, 0%, 100%, 0.25);
 }
 </style>
