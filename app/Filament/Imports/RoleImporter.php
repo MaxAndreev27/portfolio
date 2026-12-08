@@ -4,11 +4,10 @@ namespace App\Filament\Imports;
 
 use App\Models\Role;
 use Filament\Actions\Imports\ImportColumn;
-use Filament\Actions\Imports\Importer;
 use Filament\Actions\Imports\Models\Import;
 use Illuminate\Support\Number;
 
-class RoleImporter extends Importer
+class RoleImporter extends AuthorizedImporter
 {
     protected static ?string $model = Role::class;
 
@@ -34,7 +33,6 @@ class RoleImporter extends Importer
         ]);
 
         return $role;
-        // return new Role();
     }
 
     public static function getCompletedNotificationBody(Import $import): string

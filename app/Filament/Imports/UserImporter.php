@@ -5,14 +5,19 @@ namespace App\Filament\Imports;
 use App\Models\Role;
 use App\Models\User;
 use Filament\Actions\Imports\ImportColumn;
-use Filament\Actions\Imports\Importer;
 use Filament\Actions\Imports\Models\Import;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Number;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
-class UserImporter extends Importer
+class UserImporter extends AuthorizedImporter
 {
     protected static ?string $model = User::class;
+
+    /** @var array<int, int>|null */
+    private ?array $roleIds = null;
 
     public static function getColumns(): array
     {
@@ -22,15 +27,14 @@ class UserImporter extends Importer
                 ->rules(['required']),
 
             ImportColumn::make('email')
+                ->helperText('New users must set their password through password recovery.')
                 ->requiredMapping()
                 ->rules(['required', 'email']),
 
             ImportColumn::make('roles_list')
                 ->label('Roles')
-                ->fillRecordUsing(function (User $record, $state) {
-                    // Ми нічого не робимо з $record тут.
-                    // Просто залишаємо поле порожнім для основної моделі.
-                }),
+                ->helperText('Comma-separated existing roles. Leave blank to keep current roles.')
+                ->fillRecordUsing(fn () => null),
         ];
     }
 
@@ -41,11 +45,10 @@ class UserImporter extends Importer
         ]);
 
         if (! $user->exists) {
-            $user->password = Hash::make('password123');
+            $user->password = Hash::make(Str::random(64));
         }
 
         return $user;
-        // return new User();
     }
 
     public static function getCompletedNotificationBody(Import $import): string
@@ -59,22 +62,47 @@ class UserImporter extends Importer
         return $body;
     }
 
-    protected function afterSave(): void
+    protected function beforeFill(): void
     {
-        // $rolesString = $this->data['roles_list'] ?? null;
-        $rolesString = $this->originalData['Roles'] ?? null;
+        parent::beforeFill();
 
-        if ($rolesString) {
-            $roleNames = collect(explode(',', $rolesString))
-                ->map(fn ($name) => trim($name))
-                ->filter()
-                ->toArray();
+        $this->roleIds = null;
 
-            $roleIds = Role::whereIn('name', $roleNames)->pluck('id')->toArray();
-
-            if (! empty($roleIds)) {
-                $this->record->roles()->sync($roleIds);
-            }
+        if (blank($this->columnMap['roles_list'] ?? null) || blank($this->data['roles_list'] ?? null)) {
+            return;
         }
+
+        $roleNames = collect(explode(',', $this->data['roles_list']))
+            ->map(fn (string $name): string => trim($name))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        if ($roleNames === []) {
+            return;
+        }
+
+        $roles = Role::whereIn('name', $roleNames)->pluck('id', 'name');
+        $unknownRoles = array_diff($roleNames, $roles->keys()->all());
+
+        if ($unknownRoles !== []) {
+            throw ValidationException::withMessages([
+                'roles_list' => 'Unknown roles: '.implode(', ', $unknownRoles),
+            ]);
+        }
+
+        $this->roleIds = $roles->values()->all();
+    }
+
+    public function saveRecord(): void
+    {
+        DB::transaction(function (): void {
+            parent::saveRecord();
+
+            if ($this->roleIds !== null) {
+                $this->record->roles()->sync($this->roleIds);
+            }
+        });
     }
 }

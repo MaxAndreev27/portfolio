@@ -58,6 +58,7 @@ class RolesTable
             ->headerActions([
                 ImportAction::make()
                     ->importer(RoleImporter::class)
+                    ->authorize('create')
                     ->chunkSize(100)
                     ->csvDelimiter(';'),
                 ExportAction::make()

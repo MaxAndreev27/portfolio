@@ -71,14 +71,6 @@ class UserInfolist
                                     ->size(TextSize::Medium)
                                     ->color('primary')
                                     ->icon(Heroicon::CalendarDays),
-                                TextEntry::make('two_factor_secret')
-                                    ->placeholder('-')
-                                    ->size(TextSize::Medium)
-                                    ->color('primary'),
-                                TextEntry::make('two_factor_recovery_codes')
-                                    ->placeholder('-')
-                                    ->size(TextSize::Medium)
-                                    ->color('primary'),
                                 TextEntry::make('two_factor_confirmed_at')
                                     ->dateTime()
                                     ->placeholder('-')

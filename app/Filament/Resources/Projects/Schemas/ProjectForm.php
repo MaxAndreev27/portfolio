@@ -20,7 +20,6 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Str;
-use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class ProjectForm
 {
@@ -81,7 +80,7 @@ class ProjectForm
                                 RichEditor::make('description')
                                     ->columnSpanFull()
                                     ->maxLength(5000)
-                                    ->reactive()
+                                    ->live()
                                     ->helperText(function ($state) {
                                         return (5000 - mb_strlen(html_entity_decode(strip_tags($state ?? '')))).' left';
                                     })
@@ -92,7 +91,7 @@ class ProjectForm
                                     ->columnSpanFull()
                                     ->rows(3)
                                     ->maxLength(160)
-                                    ->reactive()
+                                    ->live()
                                     ->helperText(function ($state) {
                                         return (160 - mb_strlen($state ?? '')).' left';
                                     })
@@ -117,13 +116,6 @@ class ProjectForm
                                     ->disk('public')
                                     ->visibility('public')
                                     ->directory('projects')
-                                    ->getUploadedFileNameForStorageUsing(
-                                        fn (TemporaryUploadedFile $file, Get $get): string => str($get('title'))
-                                            ->slug()
-                                            ->limit(20, '')
-                                            ->append('-'.now()->format('Y-m-d-H-i'))
-                                            ->append('.'.$file->getClientOriginalExtension())
-                                    )
                                     ->moveFiles()
                                     ->imageEditor()
                                     ->imageEditorAspectRatioOptions([

@@ -5,12 +5,11 @@ namespace App\Filament\Imports;
 use App\Enums\ProjectStatus;
 use App\Models\Project;
 use Filament\Actions\Imports\ImportColumn;
-use Filament\Actions\Imports\Importer;
 use Filament\Actions\Imports\Models\Import;
 use Illuminate\Support\Number;
 use Illuminate\Support\Str;
 
-class ProjectImporter extends Importer
+class ProjectImporter extends AuthorizedImporter
 {
     protected static ?string $model = Project::class;
 

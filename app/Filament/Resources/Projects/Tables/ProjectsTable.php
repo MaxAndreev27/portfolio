@@ -111,12 +111,14 @@ class ProjectsTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 ToggleColumn::make('is_featured')
+                    ->authorize()
                     ->sortable()
                     ->alignCenter()
                     ->onColor('success')
                     ->offColor('danger'),
 
                 TextInputColumn::make('order')
+                    ->authorize()
                     ->label('Order')
                     ->tooltip('For manual sorting, high:0, low:100')
                     ->type('number')
@@ -170,6 +172,7 @@ class ProjectsTable
             ->headerActions([
                 ProjectImportAction::make()
                     ->importer(ProjectImporter::class)
+                    ->authorize('create')
                     ->chunkSize(100)
                     ->csvDelimiter(';'),
                 ExportAction::make()
