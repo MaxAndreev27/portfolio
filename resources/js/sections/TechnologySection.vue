@@ -42,6 +42,9 @@ async function initializeAnimations(root: HTMLElement) {
         line3: MotionPathPlugin.convertToPath(line3, false)[0],
         line4: MotionPathPlugin.convertToPath(line4, false)[0],
     };
+    const orbitPhase2 = 0.016;
+    const orbitPhase3 = 0.097;
+    const orbitPhase4 = 0.09;
 
     const groupCount = groups.length || 1;
     const groupXFactorMean =
@@ -279,8 +282,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line4,
-                        start: 7 / 9,
-                        end: 7 / 9 + 0.1,
+                        start: orbitPhase4 + 7 / 9,
+                        end: orbitPhase4 + 7 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -296,8 +299,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line4,
-                        start: 8 / 9,
-                        end: 8 / 9 + 0.1,
+                        start: orbitPhase4 + 8 / 9,
+                        end: orbitPhase4 + 8 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -314,8 +317,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line2,
-                        start: 0.1,
-                        end: 0.2,
+                        start: orbitPhase2,
+                        end: orbitPhase2 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -331,8 +334,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line2,
-                        start: 0.3,
-                        end: 0.4,
+                        start: orbitPhase2 + 1 / 5,
+                        end: orbitPhase2 + 1 / 5 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -348,8 +351,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -40,
                     motionPath: {
                         path: paths.line2,
-                        start: 0.5,
-                        end: 0.6,
+                        start: orbitPhase2 + 2 / 5,
+                        end: orbitPhase2 + 2 / 5 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -365,8 +368,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line2,
-                        start: 0.7,
-                        end: 0.8,
+                        start: orbitPhase2 + 3 / 5,
+                        end: orbitPhase2 + 3 / 5 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -382,8 +385,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line2,
-                        start: 0.9,
-                        end: 1.0,
+                        start: orbitPhase2 + 4 / 5,
+                        end: orbitPhase2 + 4 / 5 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -400,8 +403,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line3,
-                        start: 0.03,
-                        end: 0.13,
+                        start: orbitPhase3,
+                        end: orbitPhase3 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -417,8 +420,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line3,
-                        start: 0.03 + 1 / 7,
-                        end: 0.13 + 1 / 7,
+                        start: orbitPhase3 + 1 / 7,
+                        end: orbitPhase3 + 1 / 7 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -434,8 +437,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line3,
-                        start: 0.03 + 2 / 7,
-                        end: 0.13 + 2 / 7,
+                        start: orbitPhase3 + 2 / 7,
+                        end: orbitPhase3 + 2 / 7 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -451,8 +454,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line3,
-                        start: 0.03 + 3 / 7,
-                        end: 0.13 + 3 / 7,
+                        start: orbitPhase3 + 3 / 7,
+                        end: orbitPhase3 + 3 / 7 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -468,8 +471,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line3,
-                        start: 0.03 + 4 / 7,
-                        end: 0.13 + 4 / 7,
+                        start: orbitPhase3 + 4 / 7,
+                        end: orbitPhase3 + 4 / 7 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -485,8 +488,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line3,
-                        start: 0.03 + 5 / 7,
-                        end: 0.13 + 5 / 7,
+                        start: orbitPhase3 + 5 / 7,
+                        end: orbitPhase3 + 5 / 7 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -502,8 +505,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line3,
-                        start: 0.03 + 6 / 7,
-                        end: 0.13 + 6 / 7,
+                        start: orbitPhase3 + 6 / 7,
+                        end: orbitPhase3 + 6 / 7 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -520,8 +523,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line4,
-                        start: 1 / 9,
-                        end: 1 / 9 + 0.1,
+                        start: orbitPhase4 + 1 / 9,
+                        end: orbitPhase4 + 1 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -537,8 +540,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line4,
-                        start: 3 / 9,
-                        end: 3 / 9 + 0.1,
+                        start: orbitPhase4 + 3 / 9,
+                        end: orbitPhase4 + 3 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -554,8 +557,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line4,
-                        start: 5 / 9,
-                        end: 5 / 9 + 0.1,
+                        start: orbitPhase4 + 5 / 9,
+                        end: orbitPhase4 + 5 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -571,8 +574,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line4,
-                        start: 6 / 9,
-                        end: 6 / 9 + 0.1,
+                        start: orbitPhase4 + 6 / 9,
+                        end: orbitPhase4 + 6 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -588,8 +591,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line4,
-                        start: 0.0,
-                        end: 0.1,
+                        start: orbitPhase4,
+                        end: orbitPhase4 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -605,8 +608,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line4,
-                        start: 2 / 9,
-                        end: 2 / 9 + 0.1,
+                        start: orbitPhase4 + 2 / 9,
+                        end: orbitPhase4 + 2 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
@@ -622,8 +625,8 @@ async function initializeAnimations(root: HTMLElement) {
                     yPercent: -50,
                     motionPath: {
                         path: paths.line4,
-                        start: 4 / 9,
-                        end: 4 / 9 + 0.1,
+                        start: orbitPhase4 + 4 / 9,
+                        end: orbitPhase4 + 4 / 9 + 0.1,
                     },
                     ease: 'none',
                     yoyo: true,
