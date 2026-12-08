@@ -4,7 +4,6 @@ namespace App\Filament\Resources\Users\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -60,12 +59,12 @@ class UserForm
                                     ->label('Role'),
                                 DateTimePicker::make('email_verified_at')
                                     ->suffixIcon(Heroicon::CalendarDays)
-                                    ->readOnly(),
-                                Textarea::make('two_factor_secret'),
-                                Textarea::make('two_factor_recovery_codes'),
+                                    ->readOnly()
+                                    ->dehydrated(false),
                                 DateTimePicker::make('two_factor_confirmed_at')
                                     ->suffixIcon(Heroicon::CalendarDays)
-                                    ->readOnly(),
+                                    ->readOnly()
+                                    ->dehydrated(false),
                             ]),
                     ]),
             ]);

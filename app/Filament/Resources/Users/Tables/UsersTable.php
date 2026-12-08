@@ -103,6 +103,7 @@ class UsersTable
             ->headerActions([
                 ImportAction::make()
                     ->importer(UserImporter::class)
+                    ->authorize('create')
                     ->chunkSize(100)
                     ->csvDelimiter(';'),
                 ExportAction::make()

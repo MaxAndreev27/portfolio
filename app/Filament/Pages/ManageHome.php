@@ -104,13 +104,6 @@ class ManageHome extends Page implements HasForms
                                                                             ->disk('public')
                                                                             ->visibility('public')
                                                                             ->directory('home-page')
-                                                                            ->getUploadedFileNameForStorageUsing(
-                                                                                fn (TemporaryUploadedFile $file): string => (string) str('hero-avatar')
-                                                                                    ->slug()
-                                                                                    ->limit(20, '')
-                                                                                    ->append('-'.now()->format('Y-m-d-H-i'))
-                                                                                    ->append('.'.$file->getClientOriginalExtension())
-                                                                            )
                                                                             ->moveFiles()
                                                                             ->imageEditor()
                                                                             ->imageEditorAspectRatioOptions([
@@ -326,7 +319,7 @@ class ManageHome extends Page implements HasForms
                                                             ->label('SEO Title')
                                                             ->helperText('SEO Title')
                                                             ->maxLength(60)
-                                                            ->reactive()
+                                                            ->live()
                                                             ->helperText(function ($state) {
                                                                 return (60 - mb_strlen($state ?? '')).' left';
                                                             }),
@@ -336,7 +329,7 @@ class ManageHome extends Page implements HasForms
                                                             ->helperText('SEO Description')
                                                             ->rows(3)
                                                             ->maxLength(160)
-                                                            ->reactive()
+                                                            ->live()
                                                             ->helperText(function ($state) {
                                                                 return (160 - mb_strlen($state ?? '')).' left';
                                                             }),

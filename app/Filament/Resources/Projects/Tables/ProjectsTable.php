@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Projects\Tables;
 
 use App\Enums\ProjectStatus;
+use App\Filament\Actions\ProjectImportAction;
 use App\Filament\Exports\ProjectExporter;
 use App\Filament\Imports\ProjectImporter;
 use Filament\Actions\ActionGroup;
@@ -12,7 +13,6 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ExportAction;
 use Filament\Actions\ExportBulkAction;
-use Filament\Actions\ImportAction;
 use Filament\Actions\ViewAction;
 use Filament\Support\Enums\TextSize;
 use Filament\Support\Icons\Heroicon;
@@ -111,12 +111,14 @@ class ProjectsTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 ToggleColumn::make('is_featured')
+                    ->authorize()
                     ->sortable()
                     ->alignCenter()
                     ->onColor('success')
                     ->offColor('danger'),
 
                 TextInputColumn::make('order')
+                    ->authorize()
                     ->label('Order')
                     ->tooltip('For manual sorting, high:0, low:100')
                     ->type('number')
@@ -168,8 +170,9 @@ class ProjectsTable
             ->deferFilters(false)
             ->persistFiltersInSession()
             ->headerActions([
-                ImportAction::make()
+                ProjectImportAction::make()
                     ->importer(ProjectImporter::class)
+                    ->authorize('create')
                     ->chunkSize(100)
                     ->csvDelimiter(';'),
                 ExportAction::make()
