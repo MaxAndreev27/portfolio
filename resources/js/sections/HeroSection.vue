@@ -206,7 +206,6 @@ const goToContact = () => {
 
 <style scoped>
 .main-hero {
-    font-family: 'Onest', sans-serif;
     position: relative;
 }
 

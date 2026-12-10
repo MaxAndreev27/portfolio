@@ -49,10 +49,6 @@ defineProps<{
 </template>
 
 <style scoped>
-.main-about {
-    font-family: 'Onest', sans-serif;
-}
-
 .skill::before {
     position: absolute;
     top: 0.3em;

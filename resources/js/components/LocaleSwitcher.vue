@@ -19,7 +19,7 @@ const switchLanguage = (code: string) => {
 
 <template>
     <div
-        class="mx-2 inline-flex w-fit shrink-0 items-center gap-0.5 rounded-full border border-white/5 bg-white/5 p-0.5"
+        class="mx-2 inline-flex w-fit shrink-0 items-center gap-0.5 rounded-full border border-border bg-background p-0.5"
     >
         <button
             v-for="(name, code) in locales"
@@ -28,8 +28,8 @@ const switchLanguage = (code: string) => {
             :class="[
                 'flex h-6 w-8 cursor-pointer items-center justify-center rounded-full text-sm font-bold uppercase transition-all',
                 currentLocale === code
-                    ? 'bg-white/10 text-primary shadow-sm'
-                    : 'text-muted-foreground hover:text-pink-600',
+                    ? 'bg-primary text-primary-foreground shadow-sm'
+                    : 'text-foreground',
             ]"
         >
             {{ code }}
